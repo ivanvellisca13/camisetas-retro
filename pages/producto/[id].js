@@ -38,7 +38,7 @@ function getParches(nombre) {
     { label: 'Copa del Rey', extra: 2 },
     { label: 'Supercopa de España', extra: 2 },
     { label: 'FIFA Club World Cup', extra: 2 },
-    { label: 'Parche HP (diseño grande)', extra: 0 },
+    { label: 'Parche HP (diseño grande)', extra: 3 },
   ]
 
   const esLaLiga = ['barcelona', 'atletico', 'sevilla', 'valencia', 'betis',
