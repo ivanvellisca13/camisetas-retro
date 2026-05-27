@@ -16,10 +16,13 @@ const CATEGORIES = [
   { id: '5063963', label: 'Selecciones' },  // World Cup 2026
   { id: '4974100', label: 'Retro' },
   { id: '5029530', label: 'Chandal y Entrenamiento' },
+  { id: '4536617', label: 'Niños' },
 ]
 
 function getPrice(name) {
   const n = name.toLowerCase()
+  // Camiseta niños (tallas 16-28) → 15€
+  if (n.includes('kids') || n.includes('youth') || n.includes('kit kids')) return '15€'
   // Chandal completo (arriba + abajo) → 60€
   if (n.includes('tracksuit') && (n.includes('pants') || n.includes('full') || n.includes('bottom'))) return '60€'
   if ((n.includes('jacket') || n.includes('hoodie')) && n.includes('pants')) return '60€'
