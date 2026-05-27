@@ -15,6 +15,7 @@ const PARCHES_CLUB = [
   { label: 'Champions League', extra: 2 },
   { label: 'Europa League', extra: 2 },
   { label: 'Conference League', extra: 2 },
+  { label: 'Parche HP (diseño grande)', extra: 14 },
 ]
 
 function getParches(nombre) {
@@ -27,9 +28,22 @@ function getParches(nombre) {
   if (esSeleccion) return [
     { label: 'Sin parche', extra: 0 },
     { label: 'Mundial FIFA', extra: 2 },
+    { label: 'Parche HP (diseño grande)', extra: 14 },
   ]
 
-  const esLaLiga = ['real madrid', 'barcelona', 'atletico', 'sevilla', 'valencia', 'betis',
+  const esMadrid = ['real madrid'].some(t => n.includes(t))
+  if (esMadrid) return [
+    { label: 'Sin parche', extra: 0 },
+    { label: 'Champions League', extra: 2 },
+    { label: 'Europa League', extra: 2 },
+    { label: 'La Liga', extra: 2 },
+    { label: 'Copa del Rey', extra: 2 },
+    { label: 'Supercopa de España', extra: 2 },
+    { label: 'FIFA Club World Cup', extra: 2 },
+    { label: 'Parche HP (diseño grande)', extra: 14 },
+  ]
+
+  const esLaLiga = ['barcelona', 'atletico', 'sevilla', 'valencia', 'betis',
     'villarreal', 'athletic', 'osasuna', 'getafe', 'mallorca', 'girona', 'rayo',
     'celta', 'alaves', 'las palmas', 'espanyol', 'leganes', 'valladolid'].some(t => n.includes(t))
 
@@ -37,6 +51,7 @@ function getParches(nombre) {
     ...PARCHES_CLUB,
     { label: 'La Liga', extra: 2 },
     { label: 'Copa del Rey', extra: 2 },
+    { label: 'Supercopa de España', extra: 2 },
   ]
 
   const esPremier = ['manchester', 'man utd', 'man city', 'liverpool', 'arsenal', 'chelsea',
@@ -207,7 +222,7 @@ export default function ProductPage({ product }) {
                       {/* Parche */}
                       <div>
                         <label className="block text-sm font-semibold text-gray-700 mb-2">
-                          Parche <span className="font-normal text-gray-400">(+2€)</span>
+                          Parche <span className="font-normal text-gray-400">(competición +2€ · HP +14€)</span>
                         </label>
                         <select
                           value={parcheSeleccionado.label}
@@ -218,6 +233,11 @@ export default function ProductPage({ product }) {
                             <option key={p.label} value={p.label}>{p.label}{p.extra ? ` (+${p.extra}€)` : ''}</option>
                           ))}
                         </select>
+                        {parcheSeleccionado.extra === 14 && (
+                          <p className="mt-1.5 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5">
+                            ⚠️ El parche HP es un diseño grande bordado — se añaden 14€ al precio base.
+                          </p>
+                        )}
                       </div>
 
                       {/* Nombre y número */}
