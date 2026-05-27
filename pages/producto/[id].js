@@ -98,7 +98,7 @@ export default function ProductPage({ product }) {
   const parcheSeleccionado = parche ?? parches[0]
   const storeName = process.env.NEXT_PUBLIC_STORE_NAME || 'Mi Catálogo'
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '34600000000'
-  const esCamiseta = product.category === 'Camisetas de Fútbol'
+  const esCamiseta = product.category !== 'Chandal y Entrenamiento'
 
   const precioBase = parseInt(product.price)
   const extraParche = esCamiseta ? parcheSeleccionado.extra : 0
