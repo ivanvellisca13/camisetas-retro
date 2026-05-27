@@ -95,6 +95,16 @@ export default function Home({ products }) {
             )}
           </main>
         </div>
+
+        {/* Footer */}
+        <footer className="border-t border-gray-200 dark:border-gray-700 mt-12 py-6 px-4 sm:px-6 text-center">
+          <p className="text-sm text-gray-400 dark:text-gray-500">
+            © {new Date().getFullYear()} King Group Brazil · Todos los derechos reservados
+          </p>
+          <p className="text-xs text-gray-300 dark:text-gray-600 mt-1">
+            Las imágenes pertenecen a sus respectivos proveedores.
+          </p>
+        </footer>
       </div>
     </>
   )

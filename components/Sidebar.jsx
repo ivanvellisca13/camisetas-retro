@@ -28,27 +28,19 @@ function NavContent({ activeMain, activeSub, onChangeMain, onChangeSub, onClose 
     setExpanded(prev => ({ ...prev, [id]: !prev[id] }))
   }
 
-  function selectMain(id, hasSubs) {
-    onChangeMain(id)
-    if (hasSubs) toggle(id)
-    else if (onClose) onClose()
-  }
-
-  function selectSub(sub) {
-    onChangeSub(sub)
-    if (onClose) onClose()
-  }
-
   return (
     <nav className="py-4 px-3 space-y-0.5">
       <p className="text-[11px] uppercase font-bold text-gray-400 dark:text-gray-500 px-3 mb-3 tracking-widest">
         Categorías
       </p>
-
       {SECTIONS.map(section => (
         <div key={section.id}>
           <button
-            onClick={() => selectMain(section.id, !!section.subs)}
+            onClick={() => {
+              onChangeMain(section.id)
+              if (section.subs) toggle(section.id)
+              else if (onClose) onClose()
+            }}
             className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all ${
               activeMain === section.id
                 ? 'bg-indigo-600 text-white shadow-sm'
@@ -71,7 +63,11 @@ function NavContent({ activeMain, activeSub, onChangeMain, onChangeSub, onClose 
               {section.subs.map(sub => (
                 <button
                   key={sub.id ?? 'all'}
-                  onClick={() => { onChangeMain('Camisetas'); selectSub(sub.id) }}
+                  onClick={() => {
+                    onChangeMain('Camisetas')
+                    onChangeSub(sub.id)
+                    if (onClose) onClose()
+                  }}
                   className={`w-full text-left px-2 py-2 rounded-lg text-sm transition-colors ${
                     activeMain === 'Camisetas' && activeSub === sub.id
                       ? 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 font-semibold'
@@ -92,54 +88,42 @@ function NavContent({ activeMain, activeSub, onChangeMain, onChangeSub, onClose 
 export default function Sidebar({ isOpen, onClose, activeMain, activeSub, onChangeMain, onChangeSub }) {
   return (
     <>
-      {/* ── MOBILE DRAWER (hidden on lg+) ── */}
-      <div className="lg:hidden">
-        {/* Backdrop */}
-        <div
-          onClick={onClose}
-          style={{
-            position: 'fixed', inset: 0, zIndex: 40,
-            background: 'rgba(0,0,0,0.5)',
-            opacity: isOpen ? 1 : 0,
-            pointerEvents: isOpen ? 'auto' : 'none',
-            transition: 'opacity 0.3s',
-          }}
-        />
-        {/* Drawer panel */}
-        <div
-          style={{
-            position: 'fixed', top: 0, left: 0, bottom: 0,
-            width: 280, zIndex: 50,
-            transform: isOpen ? 'translateX(0)' : 'translateX(-100%)',
-            transition: 'transform 0.3s ease-in-out',
-          }}
-          className="bg-white dark:bg-gray-900 shadow-2xl flex flex-col"
-        >
-          {/* Drawer header */}
-          <div className="flex items-center justify-between px-4 pt-5 pb-3 border-b border-gray-100 dark:border-gray-800">
-            <span className="font-bold text-gray-900 dark:text-white text-lg">Menú</span>
-            <button
-              onClick={onClose}
-              className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-            >
-              <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-          <div className="overflow-y-auto flex-1">
-            <NavContent
-              activeMain={activeMain}
-              activeSub={activeSub}
-              onChangeMain={onChangeMain}
-              onChangeSub={onChangeSub}
-              onClose={onClose}
-            />
+      {/* ── MÓVIL: drawer completo, solo existe en el DOM cuando está abierto ── */}
+      {isOpen && (
+        <div className="lg:hidden fixed inset-0 z-50">
+          {/* Overlay oscuro */}
+          <div
+            className="absolute inset-0 bg-black/50"
+            onClick={onClose}
+          />
+          {/* Panel del drawer */}
+          <div className="absolute top-0 left-0 bottom-0 w-72 bg-white dark:bg-gray-900 shadow-2xl flex flex-col overflow-hidden">
+            {/* Cabecera con botón cerrar */}
+            <div className="flex items-center justify-between px-4 pt-5 pb-3 border-b border-gray-100 dark:border-gray-800">
+              <span className="font-bold text-gray-900 dark:text-white text-lg">Menú</span>
+              <button
+                onClick={onClose}
+                className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              >
+                <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto">
+              <NavContent
+                activeMain={activeMain}
+                activeSub={activeSub}
+                onChangeMain={onChangeMain}
+                onChangeSub={onChangeSub}
+                onClose={onClose}
+              />
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
-      {/* ── DESKTOP SIDEBAR (hidden on <lg) ── */}
+      {/* ── DESKTOP: sidebar fijo en el layout, siempre visible en pantallas grandes ── */}
       <aside className="hidden lg:block w-56 flex-shrink-0 border-r border-gray-200 dark:border-gray-700">
         <div className="sticky overflow-y-auto" style={{ top: 65, maxHeight: 'calc(100vh - 65px)' }}>
           <NavContent
@@ -153,4 +137,5 @@ export default function Sidebar({ isOpen, onClose, activeMain, activeSub, onChan
     </>
   )
 }
+
 
