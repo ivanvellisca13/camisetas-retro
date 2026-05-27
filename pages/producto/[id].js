@@ -6,7 +6,8 @@ import { getProducts } from '../../lib/products'
 
 const proxyImg = (url) => url ? `/api/img?url=${encodeURIComponent(url)}` : ''
 
-const TALLAS = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL']
+const TALLAS = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL']
+const EXTRA_TALLA = { '2XL': 2, '3XL': 3, '4XL': 4 }
 
 const PARCHES_CLUB = [
   { label: 'Sin parche', extra: 0 },
@@ -100,11 +101,11 @@ export default function ProductPage({ product }) {
   const precioBase = parseInt(product.price)
   const extraParche = esCamiseta ? parcheSeleccionado.extra : 0
   const extraNombre = esCamiseta && (nombre.trim() || numero.trim()) ? 5 : 0
-  const extraTalla = talla === '2XL' || talla === '3XL' ? 2 : 0
+  const extraTalla = EXTRA_TALLA[talla] || 0
   const precioTotal = precioBase + extraParche + extraNombre + extraTalla
 
   const lines = [`Hola! Quiero pedir:\n*${product.name}*`]
-  if (talla) lines.push(`Talla: ${talla}${extraTalla ? ' (+2€)' : ''}`)
+  if (talla) lines.push(`Talla: ${talla}${extraTalla ? ` (+${extraTalla}€)` : ''}`)
   if (esCamiseta) {
     if (parcheSeleccionado.label !== 'Sin parche') lines.push(`Parche: ${parcheSeleccionado.label} (+2€)`)
     if (nombre.trim()) lines.push(`Nombre: ${nombre.trim()}`)
@@ -192,7 +193,7 @@ export default function ProductPage({ product }) {
                               : 'bg-white text-gray-700 border-gray-200 hover:border-indigo-300'
                           }`}
                         >
-                          {t}{(t === '2XL' || t === '3XL') ? ' +2€' : ''}
+                          {t}{EXTRA_TALLA[t] ? ` +${EXTRA_TALLA[t]}€` : ''}
                         </button>
                       ))}
                     </div>
