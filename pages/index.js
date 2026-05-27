@@ -25,7 +25,7 @@ export default function Home({ products }) {
         ? products.filter(p => p.category === activeSub)
         : products.filter(p => JERSEY_CATS.includes(p.category))
     } else if (activeMain === 'Chandal') {
-      result = products.filter(p => p.category === 'Chandal y Entrenamiento')
+      result = products.filter(p => p.category === 'Chandal y Entrenamiento' || p.category === 'Cortavientos')
     }
     if (search.trim()) {
       const q = search.toLowerCase()
