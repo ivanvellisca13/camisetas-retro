@@ -2,13 +2,11 @@ import { useState } from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
 import Header from '../../components/Header'
-import { getProducts } from '../../lib/products'
+import { getProducts, EXTRA_TALLA_PRICES } from '../../lib/products'
+import { proxyImg, WHATSAPP_NUMBER, STORE_NAME, formatWhatsAppUrl } from '../../lib/utils'
 import { useCart } from '../../context/CartContext'
 
-const proxyImg = (url) => url ? `/api/img?url=${encodeURIComponent(url)}` : ''
-
 const TALLAS = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL']
-const EXTRA_TALLA = { '2XL': 2, '3XL': 3, '4XL': 4 }
 
 const PARCHES_CLUB = [
   { label: 'Sin parche', extra: 0 },
@@ -109,14 +107,12 @@ export default function ProductPage({ product }) {
   if (!product) return null
 
   const parcheSeleccionado = parche ?? parches[0]
-  const storeName = process.env.NEXT_PUBLIC_STORE_NAME || 'Mi Catálogo'
-  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '34600000000'
   const esCamiseta = product.category !== 'Chandal y Entrenamiento'
 
   const precioBase = parseInt(product.price)
   const extraParche = esCamiseta ? parcheSeleccionado.extra : 0
   const extraNombre = esCamiseta && (nombre.trim() || numero.trim()) ? 5 : 0
-  const extraTalla = EXTRA_TALLA[talla] || 0
+  const extraTalla = EXTRA_TALLA_PRICES[talla] || 0
   const precioTotal = precioBase + extraParche + extraNombre + extraTalla
 
   const lines = [`Hola! Quiero pedir:\n*${product.name}*`]
@@ -128,13 +124,13 @@ export default function ProductPage({ product }) {
     if (nombre.trim() || numero.trim()) lines.push(`Personalización: +5€`)
   }
   lines.push(`\nTotal estimado: ${precioTotal}€`)
-  const whatsappUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`
+  const whatsappUrl = formatWhatsAppUrl(WHATSAPP_NUMBER, lines.join('\n'))
   const yupooUrl = `https://kinggroupbrazil.x.yupoo.com/albums/${product.id}`
 
   return (
     <>
       <Head>
-        <title>{product.name} — {storeName}</title>
+        <title>{product.name} — {STORE_NAME}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
@@ -208,7 +204,7 @@ export default function ProductPage({ product }) {
                               : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 border-gray-200 dark:border-gray-600 hover:border-indigo-300'
                           }`}
                         >
-                          {t}{EXTRA_TALLA[t] ? ` +${EXTRA_TALLA[t]}€` : ''}
+                          {t}{EXTRA_TALLA_PRICES[t] ? ` +${EXTRA_TALLA_PRICES[t]}€` : ''}
                         </button>
                       ))}
                     </div>

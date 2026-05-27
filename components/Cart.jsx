@@ -1,8 +1,5 @@
 import { useCart } from '../context/CartContext'
-
-const proxyImg = (url) => url ? `/api/img?url=${encodeURIComponent(url)}` : ''
-
-const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '34600000000'
+import { proxyImg, WHATSAPP_NUMBER } from '../lib/utils'
 
 export default function Cart() {
   const { items, removeItem, updateCantidad, clearCart, total, open, setOpen } = useCart()
@@ -25,8 +22,7 @@ export default function Cart() {
   }
 
   function handleSend() {
-    const url = `https://wa.me/${WHATSAPP}?text=${buildWhatsAppMessage()}`
-    window.open(url, '_blank')
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${buildWhatsAppMessage()}`, '_blank')
   }
 
   if (!open) return null

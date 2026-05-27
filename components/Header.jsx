@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { useCart } from '../context/CartContext'
+import { STORE_NAME } from '../lib/utils'
 import { useState, useEffect } from 'react'
 
 export default function Header({ search = '', setSearch, onMenuToggle }) {
-  const name = process.env.NEXT_PUBLIC_STORE_NAME || 'Mi Catálogo'
   const { pathname } = useRouter()
   const { count, setOpen } = useCart()
   const [dark, setDark] = useState(false)
@@ -44,7 +44,7 @@ export default function Header({ search = '', setSearch, onMenuToggle }) {
 
         {/* Logo */}
         <Link href="/" className="text-xl font-bold text-gray-900 dark:text-white hover:text-indigo-600 transition-colors flex-shrink-0">
-          {name}
+          {STORE_NAME}
         </Link>
 
         {/* Search bar — grows to fill space */}

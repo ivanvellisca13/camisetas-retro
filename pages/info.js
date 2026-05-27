@@ -1,31 +1,30 @@
 import Head from 'next/head'
 import Header from '../components/Header'
+import { STORE_NAME } from '../lib/utils'
 
 const Section = ({ title, children }) => (
-  <div className="bg-white rounded-2xl shadow-sm p-6">
-    <h2 className="text-lg font-bold text-gray-900 mb-4">{title}</h2>
+  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm p-6">
+    <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">{title}</h2>
     {children}
   </div>
 )
 
 const Row = ({ label, value }) => (
-  <div className="flex justify-between py-2 border-b border-gray-100 last:border-0">
-    <span className="text-gray-600">{label}</span>
-    <span className="font-semibold text-gray-900">{value}</span>
+  <div className="flex justify-between py-2 border-b border-gray-100 dark:border-gray-700 last:border-0">
+    <span className="text-gray-600 dark:text-gray-400">{label}</span>
+    <span className="font-semibold text-gray-900 dark:text-white">{value}</span>
   </div>
 )
 
 export default function Info() {
-  const storeName = process.env.NEXT_PUBLIC_STORE_NAME || 'Mi Catálogo'
-
   return (
     <>
       <Head>
-        <title>Cómo pedir — {storeName}</title>
+        <title>Cómo pedir — {STORE_NAME}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         <Header />
 
         <main className="max-w-2xl mx-auto px-4 sm:px-6 py-8 space-y-5">

@@ -4,6 +4,7 @@ import Header from '../components/Header'
 import Sidebar from '../components/Sidebar'
 import ProductCard from '../components/ProductCard'
 import { getProducts } from '../lib/products'
+import { STORE_NAME } from '../lib/utils'
 
 const JERSEY_CATS = ['La Liga', 'Premier League', 'Serie A', 'Bundesliga', 'Ligue 1', 'Eredivisie', 'Selecciones', 'Retro', 'Camisetas de Fútbol']
 
@@ -37,15 +38,13 @@ export default function Home({ products }) {
     setSearch('')
   }
 
-  const storeName = process.env.NEXT_PUBLIC_STORE_NAME || 'Mi Catálogo'
-
   const activeLabel = activeSub ?? (activeMain !== 'Todos' ? activeMain : null)
 
   return (
     <>
       <Head>
-        <title>{storeName}</title>
-        <meta name="description" content={`Catálogo de productos — ${storeName}`} />
+        <title>{STORE_NAME}</title>
+        <meta name="description" content={`Catálogo de productos — ${STORE_NAME}`} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
