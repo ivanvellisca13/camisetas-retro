@@ -3,6 +3,7 @@ import Head from 'next/head'
 import Link from 'next/link'
 import Header from '../../components/Header'
 import { getProducts } from '../../lib/products'
+import { useCart } from '../../context/CartContext'
 
 const proxyImg = (url) => url ? `/api/img?url=${encodeURIComponent(url)}` : ''
 
@@ -91,6 +92,7 @@ export default function ProductPage({ product }) {
   const [numero, setNumero] = useState('')
   const [parche, setParche] = useState(null)
 
+  const { addItem } = useCart()
   if (!product) return null
 
   const parcheSeleccionado = parche ?? parches[0]
@@ -256,6 +258,23 @@ export default function ProductPage({ product }) {
                     <WhatsAppIcon />
                     Pedir por WhatsApp — {precioTotal}€
                   </a>
+                  <button
+                    onClick={() => addItem({
+                      product,
+                      talla,
+                      nombre: esCamiseta ? nombre.trim() : '',
+                      numero: esCamiseta ? numero.trim() : '',
+                      parche: esCamiseta ? parcheSeleccionado.label : '',
+                      cantidad: 1,
+                      precioUnitario: precioTotal,
+                    })}
+                    className="flex items-center justify-center gap-2 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-2xl transition-colors text-base"
+                  >
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    Añadir al carrito — {precioTotal}€
+                  </button>
                   <a
                     href={yupooUrl}
                     target="_blank"
