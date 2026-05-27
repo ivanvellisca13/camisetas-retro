@@ -1,31 +1,64 @@
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { useCart } from '../context/CartContext'
+import { useState, useEffect } from 'react'
 
 export default function Header() {
   const name = process.env.NEXT_PUBLIC_STORE_NAME || 'Mi Catálogo'
   const { pathname } = useRouter()
   const { count, setOpen } = useCart()
+  const [dark, setDark] = useState(false)
+
+  useEffect(() => {
+    const saved = localStorage.getItem('theme')
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    if (saved === 'dark' || (!saved && prefersDark)) {
+      document.documentElement.classList.add('dark')
+      setDark(true)
+    }
+  }, [])
+
+  function toggleDark() {
+    const next = !dark
+    setDark(next)
+    document.documentElement.classList.toggle('dark', next)
+    localStorage.setItem('theme', next ? 'dark' : 'light')
+  }
 
   return (
-    <header className="bg-white border-b border-gray-200 sticky top-0 z-20">
+    <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="text-2xl font-bold text-gray-900 hover:text-indigo-600 transition-colors">
+        <Link href="/" className="text-2xl font-bold text-gray-900 dark:text-white hover:text-indigo-600 transition-colors">
           {name}
         </Link>
-        <nav className="flex items-center gap-4">
+        <nav className="flex items-center gap-3">
           <Link
             href="/"
-            className={`text-sm font-medium transition-colors ${pathname === '/' ? 'text-indigo-600' : 'text-gray-500 hover:text-gray-900'}`}
+            className={`text-sm font-medium transition-colors ${pathname === '/' ? 'text-indigo-600' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'}`}
           >
             Catálogo
           </Link>
           <Link
             href="/info"
-            className={`text-sm font-medium transition-colors ${pathname === '/info' ? 'text-indigo-600' : 'text-gray-500 hover:text-gray-900'}`}
+            className={`text-sm font-medium transition-colors ${pathname === '/info' ? 'text-indigo-600' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'}`}
           >
             Cómo pedir
           </Link>
+          <button
+            onClick={toggleDark}
+            className="p-2 rounded-xl text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            title="Cambiar tema"
+          >
+            {dark ? (
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 3a9 9 0 100 18A9 9 0 0012 3zm0 2a7 7 0 110 14A7 7 0 0112 5zm0 1a1 1 0 00-1 1v1a1 1 0 002 0V7a1 1 0 00-1-1zm0 9a1 1 0 00-1 1v1a1 1 0 002 0v-1a1 1 0 00-1-1zm6-5h-1a1 1 0 000 2h1a1 1 0 000-2zM7 12H6a1 1 0 000 2h1a1 1 0 000-2zm9.24-4.83l-.71.71a1 1 0 101.41 1.41l.71-.71a1 1 0 00-1.41-1.41zM8.05 15.54l-.71.71a1 1 0 001.41 1.41l.71-.71a1 1 0 00-1.41-1.41zm7.78 1.41l.71.71a1 1 0 001.41-1.41l-.71-.71a1 1 0 00-1.41 1.41zM7.34 8.12l-.71-.71A1 1 0 005.22 8.83l.71.71a1 1 0 001.41-1.42z"/>
+              </svg>
+            ) : (
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+              </svg>
+            )}
+          </button>
           <button
             onClick={() => setOpen(true)}
             className="relative flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-3 py-2 rounded-xl transition-colors"

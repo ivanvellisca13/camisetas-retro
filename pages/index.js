@@ -50,7 +50,7 @@ export default function Home({ products }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         <Header />
 
         <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
@@ -65,7 +65,7 @@ export default function Home({ products }) {
               placeholder="Buscar producto... (ej: Real Madrid, Barcelona, PSG...)"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 bg-white border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent shadow-sm"
+              className="w-full pl-12 pr-4 py-3 bg-white dark:bg-gray-800 dark:text-white dark:placeholder-gray-500 border border-gray-200 dark:border-gray-700 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent shadow-sm"
             />
             {search && (
               <button
@@ -80,7 +80,7 @@ export default function Home({ products }) {
           </div>
 
           {/* Filtros categoría */}
-          <div className="sticky top-[65px] z-10 bg-gray-50 py-3 -mx-4 px-4 sm:-mx-6 sm:px-6">
+          <div className="sticky top-[65px] z-10 bg-gray-50 dark:bg-gray-900 py-3 -mx-4 px-4 sm:-mx-6 sm:px-6">
             <CategoryFilter
               activeMain={activeMain}
               activeSub={activeSub}

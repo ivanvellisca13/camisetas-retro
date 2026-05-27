@@ -37,10 +37,10 @@ export default function Cart() {
       <div className="absolute inset-0 bg-black/40" onClick={() => setOpen(false)} />
 
       {/* Drawer */}
-      <div className="relative w-full max-w-md bg-white h-full flex flex-col shadow-2xl">
+      <div className="relative w-full max-w-md bg-white dark:bg-gray-900 h-full flex flex-col shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
-          <h2 className="text-lg font-bold text-gray-900">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-700">
+          <h2 className="text-lg font-bold text-gray-900 dark:text-white">
             🛒 Carrito {items.length > 0 && <span className="text-indigo-600">({items.length})</span>}
           </h2>
           <button onClick={() => setOpen(false)} className="text-gray-400 hover:text-gray-700">
@@ -61,9 +61,9 @@ export default function Cart() {
             </div>
           ) : (
             items.map(item => (
-              <div key={item.cartId} className="flex gap-3 bg-gray-50 rounded-2xl p-3">
+              <div key={item.cartId} className="flex gap-3 bg-gray-50 dark:bg-gray-800 rounded-2xl p-3">
                 {/* Imagen */}
-                <div className="w-20 h-20 shrink-0 rounded-xl overflow-hidden bg-gray-200">
+                <div className="w-20 h-20 shrink-0 rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-700">
                   {item.product.image ? (
                     <img src={proxyImg(item.product.image)} alt={item.product.name} className="w-full h-full object-cover" />
                   ) : (
@@ -77,8 +77,8 @@ export default function Cart() {
 
                 {/* Info */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-gray-900 truncate">{item.product.name}</p>
-                  <div className="mt-1 text-xs text-gray-500 space-y-0.5">
+                  <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{item.product.name}</p>
+                  <div className="mt-1 text-xs text-gray-500 dark:text-gray-400 space-y-0.5">
                     {item.talla && <p>Talla: <span className="font-medium text-gray-700">{item.talla}</span></p>}
                     {item.nombre && <p>Nombre: <span className="font-medium text-gray-700 uppercase">{item.nombre}</span></p>}
                     {item.numero && <p>Dorsal: <span className="font-medium text-gray-700">{item.numero}</span></p>}
@@ -113,8 +113,8 @@ export default function Cart() {
 
         {/* Footer */}
         {items.length > 0 && (
-          <div className="px-4 py-4 border-t border-gray-100 space-y-3">
-            <div className="flex justify-between text-base font-bold text-gray-900">
+          <div className="px-4 py-4 border-t border-gray-100 dark:border-gray-700 space-y-3">
+            <div className="flex justify-between text-base font-bold text-gray-900 dark:text-white">
               <span>Total estimado</span>
               <span>{total}€</span>
             </div>

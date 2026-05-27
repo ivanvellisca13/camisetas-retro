@@ -138,7 +138,7 @@ export default function ProductPage({ product }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         <Header />
 
         <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
@@ -149,10 +149,10 @@ export default function ProductPage({ product }) {
             Volver al catálogo
           </Link>
 
-          <div className="bg-white rounded-3xl shadow-sm overflow-hidden">
+          <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-2">
               {/* Imagen */}
-              <div className="aspect-square bg-gray-100 relative overflow-hidden">
+              <div className="aspect-square bg-gray-100 dark:bg-gray-700 relative overflow-hidden">
                 {product.image ? (
                   <img
                     src={proxyImg(product.image)}
@@ -174,7 +174,7 @@ export default function ProductPage({ product }) {
                   <span className="text-sm font-semibold text-indigo-600 uppercase tracking-wide">
                     {product.category}
                   </span>
-                  <h1 className="mt-2 text-2xl font-bold text-gray-900 leading-tight">
+                  <h1 className="mt-2 text-2xl font-bold text-gray-900 dark:text-white leading-tight">
                     {product.name}
                   </h1>
                   <p className="mt-3 text-gray-500">{product.description}</p>
@@ -182,7 +182,7 @@ export default function ProductPage({ product }) {
 
                 {/* Precio */}
                 <div className="flex items-baseline gap-2">
-                  <span className="text-4xl font-bold text-gray-900">{precioTotal}€</span>
+                  <span className="text-4xl font-bold text-gray-900 dark:text-white">{precioTotal}€</span>
                   {(extraParche + extraNombre + extraTalla) > 0 && (
                     <span className="text-sm text-gray-400">(base {precioBase}€ + extras)</span>
                   )}
@@ -196,7 +196,7 @@ export default function ProductPage({ product }) {
                 <div className="space-y-4">
                   {/* Talla */}
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Talla</label>
+                    <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Talla</label>
                     <div className="flex flex-wrap gap-2">
                       {TALLAS.map(t => (
                         <button
@@ -205,7 +205,7 @@ export default function ProductPage({ product }) {
                           className={`px-3 py-1.5 rounded-lg text-sm font-semibold border transition-colors ${
                             talla === t
                               ? 'bg-indigo-600 text-white border-indigo-600'
-                              : 'bg-white text-gray-700 border-gray-200 hover:border-indigo-300'
+                              : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 border-gray-200 dark:border-gray-600 hover:border-indigo-300'
                           }`}
                         >
                           {t}{EXTRA_TALLA[t] ? ` +${EXTRA_TALLA[t]}€` : ''}
@@ -219,11 +219,11 @@ export default function ProductPage({ product }) {
                     <>
                       {/* Parche */}
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">Parche</label>
+                        <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Parche</label>
                         <select
                           value={parcheSeleccionado.label}
                           onChange={e => setParche(parches.find(p => p.label === e.target.value))}
-                          className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                          className="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-xl px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-300"
                         >
                           {parches.map(p => (
                             <option key={p.label} value={p.label}>{p.label}{p.extra ? ` (+${p.extra}€)` : ''}</option>
@@ -236,7 +236,7 @@ export default function ProductPage({ product }) {
 
                       {/* Nombre y número */}
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                           Nombre y número <span className="font-normal text-gray-400">(+5€ si añades alguno)</span>
                         </label>
                         <div className="flex gap-2">
@@ -245,7 +245,7 @@ export default function ProductPage({ product }) {
                             placeholder="Nombre (ej: MBAPPÉ)"
                             value={nombre}
                             onChange={e => setNombre(e.target.value)}
-                            className="flex-1 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300 uppercase placeholder:normal-case"
+                            className="flex-1 border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300 uppercase placeholder:normal-case"
                           />
                           <input
                             type="text"
@@ -253,7 +253,7 @@ export default function ProductPage({ product }) {
                             value={numero}
                             onChange={e => setNumero(e.target.value.replace(/\D/, ''))}
                             maxLength={2}
-                            className="w-16 border border-gray-200 rounded-xl px-3 py-2 text-sm text-center focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                            className="w-16 border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-xl px-3 py-2 text-sm text-center focus:outline-none focus:ring-2 focus:ring-indigo-300"
                           />
                         </div>
                       </div>

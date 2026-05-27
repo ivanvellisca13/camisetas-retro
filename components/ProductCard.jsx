@@ -16,9 +16,9 @@ export default function ProductCard({ product }) {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col group">
+    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm overflow-hidden hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col group">
       <Link href={`/producto/${product.id}`} className="block">
-        <div className="aspect-square overflow-hidden bg-gray-100">
+        <div className="aspect-square overflow-hidden bg-gray-100 dark:bg-gray-700">
           {product.image ? (
             <img
               src={proxyImg(product.image)}
@@ -39,10 +39,10 @@ export default function ProductCard({ product }) {
       <div className="p-3 flex flex-col flex-1">
         <Link href={`/producto/${product.id}`} className="flex-1">
           <p className="text-xs font-semibold text-indigo-500 uppercase tracking-wide truncate">{product.category}</p>
-          <h3 className="mt-0.5 text-sm font-semibold text-gray-900 line-clamp-2 leading-snug">{product.name}</h3>
+          <h3 className="mt-0.5 text-sm font-semibold text-gray-900 dark:text-white line-clamp-2 leading-snug">{product.name}</h3>
         </Link>
         <div className="mt-2 flex items-center justify-between gap-1">
-          <span className="text-base font-bold text-gray-900">{product.price}</span>
+          <span className="text-base font-bold text-gray-900 dark:text-white">{product.price}</span>
           <a
             href={whatsappUrl}
             target="_blank"
