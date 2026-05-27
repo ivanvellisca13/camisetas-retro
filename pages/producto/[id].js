@@ -38,7 +38,7 @@ function getParches(nombre) {
     { label: 'Copa del Rey', extra: 2 },
     { label: 'Supercopa de España', extra: 2 },
     { label: 'FIFA Club World Cup', extra: 2 },
-    { label: 'Parche HP (diseño grande)', extra: 14 },
+    { label: 'Parche HP (diseño grande)', extra: 0 },
   ]
 
   const esLaLiga = ['barcelona', 'atletico', 'sevilla', 'valencia', 'betis',
@@ -219,9 +219,7 @@ export default function ProductPage({ product }) {
                     <>
                       {/* Parche */}
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">
-                          Parche
-                        </label>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">Parche</label>
                         <select
                           value={parcheSeleccionado.label}
                           onChange={e => setParche(parches.find(p => p.label === e.target.value))}
@@ -231,13 +229,9 @@ export default function ProductPage({ product }) {
                             <option key={p.label} value={p.label}>{p.label}{p.extra ? ` (+${p.extra}€)` : ''}</option>
                           ))}
                         </select>
-                        {parcheSeleccionado.extra > 0 && (
-                          <p className={`mt-1.5 text-xs rounded-lg px-3 py-1.5 border ${parcheSeleccionado.extra >= 14 ? 'text-red-700 bg-red-50 border-red-200' : 'text-amber-700 bg-amber-50 border-amber-200'}`}>
-                            {parcheSeleccionado.extra >= 14
-                              ? `⚠️ Este parche tiene un diseño grande bordado — suma ${parcheSeleccionado.extra}€ al precio final.`
-                              : `ℹ️ El parche de ${parcheSeleccionado.label} suma ${parcheSeleccionado.extra}€ al precio final.`}
-                          </p>
-                        )}
+                        <p className="mt-1.5 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5">
+                          ⚠️ Algunos parches pueden tener un precio adicional según el diseño. Te lo confirmamos por WhatsApp.
+                        </p>
                       </div>
 
                       {/* Nombre y número */}
