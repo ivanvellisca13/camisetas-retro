@@ -16,7 +16,8 @@ export default async function handler(req, res) {
     const contentType = imageRes.headers.get('content-type') || 'image/jpeg'
 
     res.setHeader('Content-Type', contentType)
-    res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=3600')
+    // s-maxage: CDN de Vercel cachea 7 días en el edge → peticiones siguientes sin tocar Yupoo
+    res.setHeader('Cache-Control', 'public, s-maxage=604800, stale-while-revalidate=86400, stale-if-error=86400')
     res.send(Buffer.from(buffer))
   } catch {
     res.status(500).end()
