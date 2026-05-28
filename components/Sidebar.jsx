@@ -23,6 +23,7 @@ const SECTIONS = [
 
 function NavContent({ activeMain, activeSub, onChangeMain, onChangeSub, onClose }) {
   const [expanded, setExpanded] = useState({ Camisetas: true })
+  const [catOpen, setCatOpen] = useState(true)
 
   function toggle(id) {
     setExpanded(prev => ({ ...prev, [id]: !prev[id] }))
@@ -30,10 +31,23 @@ function NavContent({ activeMain, activeSub, onChangeMain, onChangeSub, onClose 
 
   return (
     <nav className="py-4 px-3 space-y-0.5">
-      <p className="text-[11px] uppercase font-bold text-gray-400 dark:text-gray-500 px-3 mb-3 tracking-widest">
-        Categorías
-      </p>
-      {SECTIONS.map(section => (
+      {/* Cabecera colapsable de Categorías */}
+      <button
+        onClick={() => setCatOpen(o => !o)}
+        className="w-full flex items-center justify-between px-3 mb-2 group"
+      >
+        <p className="text-[11px] uppercase font-bold text-gray-400 dark:text-gray-500 tracking-widest group-hover:text-indigo-500 transition-colors">
+          Categorías
+        </p>
+        <svg
+          className={`w-3.5 h-3.5 text-gray-400 dark:text-gray-500 transition-transform duration-200 group-hover:text-indigo-500 ${catOpen ? 'rotate-180' : ''}`}
+          fill="none" stroke="currentColor" viewBox="0 0 24 24"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      {catOpen && SECTIONS.map(section => (
         <div key={section.id}>
           <button
             onClick={() => {
@@ -84,6 +98,7 @@ function NavContent({ activeMain, activeSub, onChangeMain, onChangeSub, onClose 
     </nav>
   )
 }
+
 
 export default function Sidebar({ isOpen, onClose, activeMain, activeSub, onChangeMain, onChangeSub }) {
   return (
