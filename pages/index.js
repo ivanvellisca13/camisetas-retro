@@ -15,25 +15,53 @@ export default function Home({ products }) {
   const [search, setSearch] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [page, setPage] = useState(1)
+  const [zapatillas, setZapatillas] = useState(null)
+  const [loadingZap, setLoadingZap] = useState(false)
   const loaderRef = useRef(null)
 
+  // Cargar zapatillas bajo demanda la primera vez que se activa la sección
+  useEffect(() => {
+    if (activeMain === 'Zapatillas' && zapatillas === null && !loadingZap) {
+      setLoadingZap(true)
+      fetch('/api/zapatillas')
+        .then(r => r.json())
+        .then(data => { setZapatillas(data); setLoadingZap(false) })
+        .catch(() => { setZapatillas([]); setLoadingZap(false) })
+    }
+  }, [activeMain, zapatillas, loadingZap])
+
+  const allProducts = useMemo(() => {
+    if (zapatillas && zapatillas.length > 0) return [...products, ...zapatillas]
+    return products
+  }, [products, zapatillas])
+
   const filtered = useMemo(() => {
-    let result = products
+    let result = allProducts
     if (activeMain === 'Camisetas') {
       result = activeSub
-        ? products.filter(p => p.category === activeSub)
-        : products.filter(p => JERSEY_CATS.includes(p.category))
+        ? allProducts.filter(p => p.category === activeSub)
+        : allProducts.filter(p => JERSEY_CATS.includes(p.category))
     } else if (activeMain === 'Chandal') {
-      result = products.filter(p => p.category === 'Chandal y Entrenamiento' || p.category === 'Cortavientos')
+      result = allProducts.filter(p => p.category === 'Chandal y Entrenamiento' || p.category === 'Cortavientos')
     } else if (activeMain === 'Niños') {
-      result = products.filter(p => p.category === 'Niños')
+      result = allProducts.filter(p => p.category === 'Niños')
+    } else if (activeMain === 'Zapatillas') {
+      if (loadingZap) return []
+      result = activeSub
+        ? allProducts.filter(p => p.type === 'zapatilla' && p.category === activeSub)
+        : allProducts.filter(p => p.type === 'zapatilla')
+    } else {
+      // Todos — excluir zapatillas del feed general
+      result = allProducts.filter(p => p.type !== 'zapatilla')
     }
     if (search.trim()) {
       const q = search.toLowerCase()
-      result = result.filter(p => p.name.toLowerCase().includes(q))
+      // En búsqueda global, incluir también zapatillas si están cargadas
+      const base = activeMain === 'Todos' ? allProducts : result
+      result = base.filter(p => p.name.toLowerCase().includes(q))
     }
     return result
-  }, [products, activeMain, activeSub, search])
+  }, [allProducts, activeMain, activeSub, search, loadingZap])
 
   // Reset page cuando cambia el filtro
   useEffect(() => { setPage(1) }, [activeMain, activeSub, search])
@@ -91,12 +119,20 @@ export default function Home({ products }) {
 
           <main className="flex-1 min-w-0 px-4 sm:px-6 py-6">
             <p className="text-sm text-gray-400 mb-4">
-              {filtered.length.toLocaleString()} producto{filtered.length !== 1 ? 's' : ''}
-              {activeLabel ? ` en ${activeLabel}` : ''}
-              {search ? ` para "${search}"` : ''}
+              {loadingZap ? 'Cargando zapatillas...' : (
+                <>
+                  {filtered.length.toLocaleString()} producto{filtered.length !== 1 ? 's' : ''}
+                  {activeLabel ? ` en ${activeLabel}` : ''}
+                  {search ? ` para "${search}"` : ''}
+                </>
+              )}
             </p>
 
-            {filtered.length === 0 ? (
+            {loadingZap ? (
+              <div className="flex justify-center py-24">
+                <div className="w-10 h-10 rounded-full border-4 border-indigo-200 border-t-indigo-600 animate-spin" />
+              </div>
+            ) : filtered.length === 0 ? (
               <div className="text-center py-24">
                 <p className="text-gray-400 text-lg">No se encontraron productos</p>
                 <button

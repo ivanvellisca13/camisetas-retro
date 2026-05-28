@@ -106,6 +106,73 @@ export default function ProductPage({ product }) {
   const { addItem } = useCart()
   if (!product) return null
 
+  // ── Vista zapatilla (sin talla/parche/carrito) ──────────────────────────────
+  if (product.type === 'zapatilla') {
+    const zapMsg = `Hola! Me interesa esta zapatilla:\n*${product.name}*\n¿Cuál es el precio y tallas disponibles?`
+    const zapUrl = formatWhatsAppUrl(WHATSAPP_NUMBER, zapMsg)
+    return (
+      <>
+        <Head>
+          <title>{product.name} — {STORE_NAME}</title>
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+        </Head>
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+          <Header />
+          <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+            <Link href="/?cat=Zapatillas" className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-900 mb-6">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+              Volver al catálogo
+            </Link>
+            <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm overflow-hidden">
+              <div className="grid grid-cols-1 md:grid-cols-2">
+                <div className="aspect-square bg-gray-100 dark:bg-gray-700 overflow-hidden">
+                  {product.image ? (
+                    <img src={proxyImg(product.image)} alt={product.name} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-gray-300">
+                      <svg className="w-24 h-24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      </svg>
+                    </div>
+                  )}
+                </div>
+                <div className="p-8 flex flex-col gap-6">
+                  <div>
+                    <span className="text-sm font-semibold text-indigo-600 uppercase tracking-wide">
+                      👟 {product.category}
+                    </span>
+                    <h1 className="mt-2 text-2xl font-bold text-gray-900 dark:text-white leading-tight">
+                      {product.name}
+                    </h1>
+                  </div>
+                  <div>
+                    <span className="text-3xl font-bold text-indigo-500">Consultar precio</span>
+                    <p className="mt-1 text-sm text-gray-500">Pregunta por precio y tallas disponibles vía WhatsApp</p>
+                  </div>
+                  <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm text-amber-800">
+                    <strong>Envío a España:</strong> desde 5€ · Gratis comprando 4+ artículos
+                  </div>
+                  <a
+                    href={zapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-2xl transition-colors text-lg mt-auto"
+                  >
+                    <WhatsAppIcon />
+                    Consultar precio por WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </>
+    )
+  }
+
+  // ── Vista camiseta/chandal (UI completa) ────────────────────────────────────
   const parcheSeleccionado = parche ?? parches[0]
   const esCamiseta = product.category !== 'Chandal y Entrenamiento'
 
@@ -307,15 +374,24 @@ export default function ProductPage({ product }) {
 }
 
 export function getStaticPaths() {
-  const products = getProducts()
+  // Solo pre-generamos las primeras 200 páginas de jerseys; zapatillas y el resto se generan bajo demanda
+  const products = getProducts().slice(0, 200)
   return {
     paths: products.map(p => ({ params: { id: p.id } })),
-    fallback: false,
+    fallback: 'blocking',
   }
 }
 
 export function getStaticProps({ params }) {
-  const products = getProducts()
-  const product = products.find(p => p.id === params.id) || null
+  // Primero buscar en jerseys
+  const jerseys = getProducts()
+  let product = jerseys.find(p => p.id === params.id) || null
+
+  // Si no encontrado y es una zapatilla (id con prefijo zap_), buscar en sneakers.json
+  if (!product && params.id.startsWith('zap_')) {
+    const sneakers = require('../../data/sneakers.json')
+    product = sneakers.find(p => p.id === params.id) || null
+  }
+
   return { props: { product } }
 }
