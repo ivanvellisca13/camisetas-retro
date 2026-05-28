@@ -70,6 +70,16 @@ function getBrand(name) {
 
 const JUNK_NAMES = /weidian|whatsapp|wechat|discord|mulebuy|oopbuy|allchinabuy|oppbuy|telegram|instagram|twitter|facebook|youtube|tiktok/i
 
+const NOT_SHOE = /\b(bag|bags|backpack|tote|handbag|purse|luggage|suitcase|wallet|belt|watch|glasses|sunglasses|necklace|bracelet|ring|earring|perfume|toy|figure|poster|pillow|cushion|blanket|scarf|gloves?|umbrella|phone\s*case|keychain)\b/i
+const CLOTHING = /\b(jacket|coat|hoodie|sweatshirt|jeans|dress)\b/i
+const IS_SHOE = /\b(sneaker|shoe|boot|sandal|slipper|trainer|runner|basketball|low|high|mid|retro|dunk|force|max|zoom|react|boost|yeezy|jordan|air|飞|篮球|跑步|运动|球鞋|跑鞋|拖鞋)\b/i
+
+function isJunkProduct(title) {
+  if (JUNK_NAMES.test(title)) return true
+  if (IS_SHOE.test(title)) return false
+  return NOT_SHOE.test(title) || CLOTHING.test(title)
+}
+
 
 
 function fetchHTML(url) {
@@ -140,7 +150,7 @@ async function scrapePagedUrl(baseUrl, seen, maxPages = 999, skipOtras = false) 
       for (const a of albums) {
         if (seen.has(a.id)) continue
         seen.add(a.id)
-        if (JUNK_NAMES.test(a.title)) continue
+        if (isJunkProduct(a.title)) continue
         const brand = getBrand(a.title)
         if (skipOtras && brand === 'Otras marcas') continue
         products.push({
