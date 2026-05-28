@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect, useRef, useCallback } from 'react'
 import Head from 'next/head'
 import Header from '../components/Header'
 import Sidebar from '../components/Sidebar'
@@ -7,12 +7,15 @@ import { getProducts } from '../lib/products'
 import { STORE_NAME } from '../lib/utils'
 
 const JERSEY_CATS = ['La Liga', 'Premier League', 'Serie A', 'Bundesliga', 'Ligue 1', 'Eredivisie', 'Selecciones', 'Retro', 'Camisetas de Fútbol']
+const PAGE_SIZE = 48
 
 export default function Home({ products }) {
   const [activeMain, setActiveMain] = useState('Todos')
   const [activeSub, setActiveSub] = useState(null)
   const [search, setSearch] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [page, setPage] = useState(1)
+  const loaderRef = useRef(null)
 
   const filtered = useMemo(() => {
     let result = products
@@ -31,6 +34,27 @@ export default function Home({ products }) {
     }
     return result
   }, [products, activeMain, activeSub, search])
+
+  // Reset page cuando cambia el filtro
+  useEffect(() => { setPage(1) }, [activeMain, activeSub, search])
+
+  const visible = useMemo(() => filtered.slice(0, page * PAGE_SIZE), [filtered, page])
+  const hasMore = visible.length < filtered.length
+
+  // Infinite scroll con IntersectionObserver
+  const loadMore = useCallback(() => {
+    if (hasMore) setPage(p => p + 1)
+  }, [hasMore])
+
+  useEffect(() => {
+    const el = loaderRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) loadMore()
+    }, { rootMargin: '300px' })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [loadMore])
 
   function handleChangeMain(cat) {
     setActiveMain(cat)
@@ -56,7 +80,6 @@ export default function Home({ products }) {
         />
 
         <div className="flex max-w-screen-xl mx-auto">
-          {/* Sidebar */}
           <Sidebar
             isOpen={sidebarOpen}
             onClose={() => setSidebarOpen(false)}
@@ -66,9 +89,7 @@ export default function Home({ products }) {
             onChangeSub={sub => setActiveSub(sub)}
           />
 
-          {/* Main content */}
           <main className="flex-1 min-w-0 px-4 sm:px-6 py-6">
-            {/* Results count */}
             <p className="text-sm text-gray-400 mb-4">
               {filtered.length.toLocaleString()} producto{filtered.length !== 1 ? 's' : ''}
               {activeLabel ? ` en ${activeLabel}` : ''}
@@ -86,16 +107,24 @@ export default function Home({ products }) {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                {filtered.map(product => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
+              <>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                  {visible.map(product => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </div>
+
+                {/* Trigger de infinite scroll */}
+                {hasMore && (
+                  <div ref={loaderRef} className="flex justify-center py-10">
+                    <div className="w-8 h-8 rounded-full border-4 border-indigo-200 border-t-indigo-600 animate-spin" />
+                  </div>
+                )}
+              </>
             )}
           </main>
         </div>
 
-        {/* Footer */}
         <footer className="border-t border-gray-200 dark:border-gray-700 mt-12 py-6 px-4 sm:px-6 text-center">
           <p className="text-sm text-gray-400 dark:text-gray-500">
             © {new Date().getFullYear()} King Group Brazil · Todos los derechos reservados
