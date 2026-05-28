@@ -68,7 +68,9 @@ function getBrand(name) {
   return 'Otras marcas'
 }
 
-const sleep = ms => new Promise(r => setTimeout(r, ms))
+const JUNK_NAMES = /weidian|whatsapp|wechat|discord|mulebuy|oopbuy|allchinabuy|oppbuy|telegram|instagram|twitter|facebook|youtube|tiktok/i
+
+
 
 function fetchHTML(url) {
   return new Promise((resolve, reject) => {
@@ -138,6 +140,7 @@ async function scrapePagedUrl(baseUrl, seen, maxPages = 999, skipOtras = false) 
       for (const a of albums) {
         if (seen.has(a.id)) continue
         seen.add(a.id)
+        if (JUNK_NAMES.test(a.title)) continue
         const brand = getBrand(a.title)
         if (skipOtras && brand === 'Otras marcas') continue
         products.push({
