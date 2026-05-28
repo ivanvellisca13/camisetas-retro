@@ -39,8 +39,8 @@ Catálogo de productos de King Group Spain. Next.js + Vercel. Imágenes desde Yu
 ---
 
 ## Pendiente
-- [ ] Añadir sección **Relojes** (ver guía abajo)
-- [ ] Añadir sección **Bolsos** (ver guía abajo)
+- [x] Añadir sección **Relojes** — scraper, API, frontend completo ✅
+- [x] Añadir sección **Bolsos** — scraper, API, frontend completo ✅ (filtro inverso: solo pasan bolsos)
 - [ ] Cambiar URL a dominio propio o subdominio vercel limpio
 - [ ] Añadir NBA — álbum de kinggroupbrazil protegido con contraseña, necesita otro proveedor
 

@@ -5,6 +5,8 @@
   "scripts": {
     "scrape": "node scripts/scrape.mjs",
     "scrape-zapatillas": "node scripts/scrape-zapatillas.mjs",
+    "scrape-relojes": "node scripts/scrape-relojes.mjs",
+    "scrape-bolsos": "node scripts/scrape-bolsos.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start"

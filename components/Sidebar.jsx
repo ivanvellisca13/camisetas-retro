@@ -47,6 +47,50 @@ const SECTIONS = [
       { id: 'Otras marcas',     label: '👟 Otras marcas' },
     ],
   },
+  {
+    id: 'Relojes',
+    label: '⌚ Relojes',
+    subs: [
+      { id: null,                label: 'Todas las marcas' },
+      { id: 'Rolex',             label: '👑 Rolex' },
+      { id: 'Patek Philippe',    label: '⌚ Patek Philippe' },
+      { id: 'Audemars Piguet',   label: '🔵 Audemars Piguet' },
+      { id: 'Cartier',           label: '❤️ Cartier' },
+      { id: 'Omega',             label: '⚫ Omega' },
+      { id: 'Richard Mille',     label: '🏎️ Richard Mille' },
+      { id: 'Hublot',            label: '⬛ Hublot' },
+      { id: 'IWC',               label: 'IWC' },
+      { id: 'Panerai',           label: 'Panerai' },
+      { id: 'Tudor',             label: '🌹 Tudor' },
+      { id: 'TAG Heuer',         label: 'TAG Heuer' },
+      { id: 'Breitling',         label: 'Breitling' },
+      { id: 'Longines',          label: 'Longines' },
+      { id: 'Otras marcas',      label: '⌚ Otras marcas' },
+    ],
+  },
+  {
+    id: 'Bolsos',
+    label: '👜 Bolsos',
+    subs: [
+      { id: null,              label: 'Todas las marcas' },
+      { id: 'Louis Vuitton',   label: '🟡 Louis Vuitton' },
+      { id: 'Gucci',           label: '💚 Gucci' },
+      { id: 'Chanel',          label: '⬛ Chanel' },
+      { id: 'Hermès',          label: '🟠 Hermès' },
+      { id: 'Prada',           label: '🔺 Prada' },
+      { id: 'Dior',            label: '🖤 Dior' },
+      { id: 'Balenciaga',      label: '💜 Balenciaga' },
+      { id: 'Fendi',           label: '🟤 Fendi' },
+      { id: 'Bottega Veneta',  label: 'Bottega Veneta' },
+      { id: 'Burberry',        label: 'Burberry' },
+      { id: 'Givenchy',        label: 'Givenchy' },
+      { id: 'Céline',          label: 'Céline' },
+      { id: 'Saint Laurent',   label: 'Saint Laurent' },
+      { id: 'Coach',           label: 'Coach' },
+      { id: 'Michael Kors',    label: 'Michael Kors' },
+      { id: 'Otras marcas',    label: '👜 Otras marcas' },
+    ],
+  },
 ]
 
 function NavContent({ activeMain, activeSub, onChangeMain, onChangeSub, onClose }) {
@@ -106,12 +150,12 @@ function NavContent({ activeMain, activeSub, onChangeMain, onChangeSub, onClose 
                 <button
                   key={sub.id ?? 'all'}
                   onClick={() => {
-                    onChangeMain('Camisetas')
+                    onChangeMain(section.id)
                     onChangeSub(sub.id)
                     if (onClose) onClose()
                   }}
                   className={`w-full text-left px-2 py-2 rounded-lg text-sm transition-colors ${
-                    activeMain === 'Camisetas' && activeSub === sub.id
+                    activeMain === section.id && activeSub === sub.id
                       ? 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 font-semibold'
                       : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800'
                   }`}

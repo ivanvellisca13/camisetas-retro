@@ -17,6 +17,10 @@ export default function Home({ products }) {
   const [page, setPage] = useState(1)
   const [zapatillas, setZapatillas] = useState(null)
   const [loadingZap, setLoadingZap] = useState(false)
+  const [relojes, setRelojes] = useState(null)
+  const [loadingRel, setLoadingRel] = useState(false)
+  const [bolsos, setBolsos] = useState(null)
+  const [loadingBol, setLoadingBol] = useState(false)
   const loaderRef = useRef(null)
 
   // Cargar zapatillas bajo demanda la primera vez que se activa la sección
@@ -30,10 +34,36 @@ export default function Home({ products }) {
     }
   }, [activeMain, zapatillas, loadingZap])
 
+  // Cargar relojes bajo demanda
+  useEffect(() => {
+    if (activeMain === 'Relojes' && relojes === null && !loadingRel) {
+      setLoadingRel(true)
+      fetch('/api/relojes')
+        .then(r => r.json())
+        .then(data => { setRelojes(data); setLoadingRel(false) })
+        .catch(() => { setRelojes([]); setLoadingRel(false) })
+    }
+  }, [activeMain, relojes, loadingRel])
+
+  // Cargar bolsos bajo demanda
+  useEffect(() => {
+    if (activeMain === 'Bolsos' && bolsos === null && !loadingBol) {
+      setLoadingBol(true)
+      fetch('/api/bolsos')
+        .then(r => r.json())
+        .then(data => { setBolsos(data); setLoadingBol(false) })
+        .catch(() => { setBolsos([]); setLoadingBol(false) })
+    }
+  }, [activeMain, bolsos, loadingBol])
+
   const allProducts = useMemo(() => {
-    if (zapatillas && zapatillas.length > 0) return [...products, ...zapatillas]
-    return products
-  }, [products, zapatillas])
+    return [
+      ...products,
+      ...(zapatillas || []),
+      ...(relojes || []),
+      ...(bolsos || []),
+    ]
+  }, [products, zapatillas, relojes, bolsos])
 
   const filtered = useMemo(() => {
     let result = allProducts
@@ -50,18 +80,28 @@ export default function Home({ products }) {
       result = activeSub
         ? allProducts.filter(p => p.type === 'zapatilla' && p.category === activeSub)
         : allProducts.filter(p => p.type === 'zapatilla')
+    } else if (activeMain === 'Relojes') {
+      if (loadingRel) return []
+      result = activeSub
+        ? allProducts.filter(p => p.type === 'reloj' && p.category === activeSub)
+        : allProducts.filter(p => p.type === 'reloj')
+    } else if (activeMain === 'Bolsos') {
+      if (loadingBol) return []
+      result = activeSub
+        ? allProducts.filter(p => p.type === 'bolso' && p.category === activeSub)
+        : allProducts.filter(p => p.type === 'bolso')
     } else {
-      // Todos — excluir zapatillas del feed general
-      result = allProducts.filter(p => p.type !== 'zapatilla')
+      // Todos — excluir zapatillas, relojes y bolsos del feed general
+      result = allProducts.filter(p => p.type !== 'zapatilla' && p.type !== 'reloj' && p.type !== 'bolso')
     }
     if (search.trim()) {
       const q = search.toLowerCase()
-      // En búsqueda global, incluir también zapatillas si están cargadas
+      // En búsqueda global, incluir también los lazy-loaded si están cargados
       const base = activeMain === 'Todos' ? allProducts : result
       result = base.filter(p => p.name.toLowerCase().includes(q))
     }
     return result
-  }, [allProducts, activeMain, activeSub, search, loadingZap])
+  }, [allProducts, activeMain, activeSub, search, loadingZap, loadingRel, loadingBol])
 
   // Reset page cuando cambia el filtro
   useEffect(() => { setPage(1) }, [activeMain, activeSub, search])
@@ -119,7 +159,7 @@ export default function Home({ products }) {
 
           <main className="flex-1 min-w-0 px-4 sm:px-6 py-6">
             <p className="text-sm text-gray-400 mb-4">
-              {loadingZap ? 'Cargando zapatillas...' : (
+              {loadingZap || loadingRel || loadingBol ? `Cargando ${activeMain.toLowerCase()}...` : (
                 <>
                   {filtered.length.toLocaleString()} producto{filtered.length !== 1 ? 's' : ''}
                   {activeLabel ? ` en ${activeLabel}` : ''}
@@ -128,7 +168,7 @@ export default function Home({ products }) {
               )}
             </p>
 
-            {loadingZap ? (
+            {loadingZap || loadingRel || loadingBol ? (
               <div className="flex justify-center py-24">
                 <div className="w-10 h-10 rounded-full border-4 border-indigo-200 border-t-indigo-600 animate-spin" />
               </div>

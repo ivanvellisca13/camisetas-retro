@@ -106,10 +106,12 @@ export default function ProductPage({ product }) {
   const { addItem } = useCart()
   if (!product) return null
 
-  // ── Vista zapatilla (sin talla/parche/carrito) ──────────────────────────────
-  if (product.type === 'zapatilla') {
-    const zapMsg = `Hola! Me interesa esta zapatilla:\n*${product.name}*\n¿Cuál es el precio y tallas disponibles?`
-    const zapUrl = formatWhatsAppUrl(WHATSAPP_NUMBER, zapMsg)
+  // ── Vista zapatilla / reloj / bolso (consultar precio, sin talla/parche/carrito) ────
+  if (product.type === 'zapatilla' || product.type === 'reloj' || product.type === 'bolso') {
+    const typeEmoji = { zapatilla: '👟', reloj: '⌚', bolso: '👜' }[product.type]
+    const typeNombre = { zapatilla: 'zapatilla', reloj: 'reloj', bolso: 'bolso' }[product.type]
+    const consultaMsg = `Hola! Me interesa ${product.type === 'bolso' ? 'este' : 'este'} ${typeNombre}:\n*${product.name}*\n¿Cuál es el precio y disponibilidad?`
+    const consultaUrl = formatWhatsAppUrl(WHATSAPP_NUMBER, consultaMsg)
     return (
       <>
         <Head>
@@ -119,7 +121,7 @@ export default function ProductPage({ product }) {
         <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
           <Header />
           <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
-            <Link href="/?cat=Zapatillas" className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-900 mb-6">
+            <Link href="/" className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-900 mb-6">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
@@ -141,7 +143,7 @@ export default function ProductPage({ product }) {
                 <div className="p-8 flex flex-col gap-6">
                   <div>
                     <span className="text-sm font-semibold text-indigo-600 uppercase tracking-wide">
-                      👟 {product.category}
+                      {typeEmoji} {product.category}
                     </span>
                     <h1 className="mt-2 text-2xl font-bold text-gray-900 dark:text-white leading-tight">
                       {product.name}
@@ -149,13 +151,13 @@ export default function ProductPage({ product }) {
                   </div>
                   <div>
                     <span className="text-3xl font-bold text-indigo-500">Consultar precio</span>
-                    <p className="mt-1 text-sm text-gray-500">Pregunta por precio y tallas disponibles vía WhatsApp</p>
+                    <p className="mt-1 text-sm text-gray-500">Pregunta por precio y disponibilidad vía WhatsApp</p>
                   </div>
                   <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm text-amber-800">
                     <strong>Envío a España:</strong> desde 5€ · Gratis comprando 4+ artículos
                   </div>
                   <a
-                    href={zapUrl}
+                    href={consultaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-2xl transition-colors text-lg mt-auto"
@@ -391,6 +393,18 @@ export function getStaticProps({ params }) {
   if (!product && params.id.startsWith('zap_')) {
     const sneakers = require('../../data/sneakers.json')
     product = sneakers.find(p => p.id === params.id) || null
+  }
+
+  // Si no encontrado y es un reloj (id con prefijo rel_), buscar en relojes.json
+  if (!product && params.id.startsWith('rel_')) {
+    const relojesData = require('../../data/relojes.json')
+    product = relojesData.find(p => p.id === params.id) || null
+  }
+
+  // Si no encontrado y es un bolso (id con prefijo bol_), buscar en bolsos.json
+  if (!product && params.id.startsWith('bol_')) {
+    const bolsosData = require('../../data/bolsos.json')
+    product = bolsosData.find(p => p.id === params.id) || null
   }
 
   return { props: { product } }
