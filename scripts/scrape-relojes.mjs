@@ -14,9 +14,10 @@ const WATCH_ACCOUNTS = [
 ]
 
 function getBrand(name) {
+  // English names
   if (/rolex/i.test(name)) return 'Rolex'
   if (/patek\s?philippe/i.test(name)) return 'Patek Philippe'
-  if (/audemars|ap\b|royal\s?oak/i.test(name)) return 'Audemars Piguet'
+  if (/audemars|royal\s?oak/i.test(name)) return 'Audemars Piguet'
   if (/\bcartier\b/i.test(name)) return 'Cartier'
   if (/\bomega\b/i.test(name)) return 'Omega'
   if (/richard\s?mille|\brm\s?\d/i.test(name)) return 'Richard Mille'
@@ -27,6 +28,20 @@ function getBrand(name) {
   if (/tag\s?heuer/i.test(name)) return 'TAG Heuer'
   if (/breitling/i.test(name)) return 'Breitling'
   if (/longines/i.test(name)) return 'Longines'
+  // Chinese names (nombres chinos de marcas de relojes)
+  if (/劳力士/.test(name)) return 'Rolex'
+  if (/百达翡丽|百\.达翡丽|百达翡\.丽|百达·翡丽|百达\.\.\s*翡丽/.test(name)) return 'Patek Philippe'
+  if (/爱彼|\bAP\b|AP·/.test(name)) return 'Audemars Piguet'
+  if (/卡地亚/.test(name)) return 'Cartier'
+  if (/欧米茄|欧米·茄/.test(name)) return 'Omega'
+  if (/理查德米勒/.test(name)) return 'Richard Mille'
+  if (/宇舶|恒宝/.test(name)) return 'Hublot'
+  if (/万国/.test(name)) return 'IWC'
+  if (/沛纳海/.test(name)) return 'Panerai'
+  if (/帝陀|帝舵/.test(name)) return 'Tudor'
+  if (/豪雅/.test(name)) return 'TAG Heuer'
+  if (/百年灵/.test(name)) return 'Breitling'
+  if (/浪琴/.test(name)) return 'Longines'
   return 'Otras marcas'
 }
 
@@ -90,6 +105,12 @@ async function getCategories(host) {
   }
 }
 
+const brandCounters = {}
+function cleanName(brand) {
+  brandCounters[brand] = (brandCounters[brand] || 0) + 1
+  return `${brand} #${brandCounters[brand]}`
+}
+
 async function scrapePagedUrl(baseUrl, seen, maxPages = 999, skipOtras = false) {
   const products = []
   let page = 1
@@ -113,7 +134,7 @@ async function scrapePagedUrl(baseUrl, seen, maxPages = 999, skipOtras = false) 
         if (skipOtras && brand === 'Otras marcas') continue
         products.push({
           id: `rel_${a.id}`,
-          name: a.title,
+          name: cleanName(brand),
           price: 'Consultar precio',
           category: brand,
           type: 'reloj',
