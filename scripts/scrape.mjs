@@ -19,6 +19,14 @@ const CATEGORIES = [
   { id: '4536617', label: 'Niños' },
 ]
 
+// Devuelve true si el producto pertenece a una temporada anterior a la actual (25/26)
+function isRetroSeason(name) {
+  const match = name.match(/\b(\d{2})[-/]\d{2,4}\b/)
+  if (!match) return false
+  const startYear = parseInt(match[1], 10)
+  return startYear < 25 || startYear >= 50
+}
+
 function getPrice(name) {
   const n = name.toLowerCase()
   // Camiseta niños (tallas 16-28) → 15€
@@ -31,8 +39,8 @@ function getPrice(name) {
   // Cortavientos
   if (n.includes('windbreaker') && n.includes('pants')) return '38€'
   if (n.includes('windbreaker')) return '35€'
-  // Camiseta retro → 25€
-  if (n.includes('retro')) return '25€'
+  // Camiseta retro (por nombre o por temporada anterior) → 25€
+  if (n.includes('retro') || isRetroSeason(name)) return '25€'
   // Camiseta normal → 20€
   return '20€'
 }
